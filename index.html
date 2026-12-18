@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Clément Plantier</title>
+<meta name="description" content="ePortfolio de Clément Plantier, étudiant en BUT Génie Mécanique et Productique à l'IUT de Nîmes. Réalisations en soudage, contrôle et conception mécanique.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head>
+<body>
+<style>
+/* Atelier : bandeau fixe sombre, onglets, puis fiches de réalisation en deux temps —
+   une bande d'images pleine largeur, puis le texte en colonne étroite de lecture. */
+:root{
+  --bg:#FCFBF9;
+  --surface:#FFFFFF;
+  --line:#E2DED5;
+  --ink:#16304D;
+  --body:#2C3845;
+  --muted:#6A7684;
+  --accent:#B14E0B;
+  --accent-soft:#FBF0E6;
+  --navy:#16304D;
+  --navy-2:#1E3D60;
+  --on-navy:#E3E9F0;
+  --on-navy-mut:#9FB3C9;
+  --font-display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+  --font-body:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  --maxw:1120px;
+  --read:62ch;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101920;
+    --surface:#17222C;
+    --line:#2A3845;
+    --ink:#D7E4F2;
+    --body:#BCC9D6;
+    --muted:#8798A8;
+    --accent:#F08C3C;
+    --accent-soft:#2A2018;
+    --navy:#0C141B;
+    --navy-2:#17222C;
+    --on-navy:#D7E4F2;
+    --on-navy-mut:#8798A8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101920;
+  --surface:#17222C;
+  --line:#2A3845;
+  --ink:#D7E4F2;
+  --body:#BCC9D6;
+  --muted:#8798A8;
+  --accent:#F08C3C;
+  --accent-soft:#2A2018;
+  --navy:#0C141B;
+  --navy-2:#17222C;
+  --on-navy:#D7E4F2;
+  --on-navy-mut:#8798A8;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--body);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--navy)}
+img{display:block;max-width:100%}
+a{color:var(--accent)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.read{max-width:var(--read)}
+
+/* ---------- bandeau ---------- */
+header.bar{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  background:var(--navy);color:var(--on-navy);
+  border-bottom:3px solid var(--accent);
+}
+.bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding-block:10px}
+.brand{display:flex;flex-direction:column;margin-right:auto;min-width:0}
+.brand b{
+  font-family:var(--font-display);font-weight:700;font-size:21px;letter-spacing:2.4px;
+  text-transform:uppercase;color:#fff;line-height:1.1;
+}
+.brand span{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--on-navy-mut);font-family:var(--font-display);font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav button{
+  font:600 13px/1 var(--font-display);letter-spacing:1.8px;text-transform:uppercase;
+  color:var(--on-navy-mut);background:none;border:0;border-bottom:2px solid transparent;
+  padding:12px 11px;cursor:pointer;min-height:44px;
+}
+nav button:hover{color:#fff}
+nav button[aria-current="page"]{color:#fff;border-bottom-color:var(--accent)}
+nav button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- blocs généraux ---------- */
+main{padding-bottom:60px}
+section.panel{padding-top:34px}
+h1,h2,h3{color:var(--ink);text-wrap:balance;margin:0}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(34px,7vw,56px);letter-spacing:2.5px;line-height:1.02;text-transform:uppercase}
+h2{font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:2.8px;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h3{font-family:var(--font-display);font-weight:600;font-size:clamp(22px,3.6vw,30px);letter-spacing:1.2px;line-height:1.12}
+p{margin:0}
+.lede{font-size:clamp(17px,2.3vw,20px);line-height:1.55;color:var(--body)}
+.eyebrow{font-family:var(--font-display);font-weight:600;font-size:11.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);margin:0}
+.rule{width:62px;height:3px;background:var(--accent)}
+.stack{display:flex;flex-direction:column}
+.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.g24{gap:24px}.g32{gap:32px}.g48{gap:48px}
+
+/* ---------- accueil ---------- */
+.hero{background:var(--navy);color:var(--on-navy)}
+.hero .wrap{padding-block:clamp(38px,7vw,64px);display:flex;flex-direction:column;gap:20px}
+.hero h1{color:#fff}
+.hero .job{font-family:var(--font-display);font-weight:600;font-size:clamp(15px,2.6vw,19px);letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
+.hero p{color:var(--on-navy);max-width:var(--read)}
+.hero .meta{color:var(--on-navy-mut);font-size:14.5px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{background:var(--surface);padding:18px 20px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.fact b{font-family:var(--font-display);font-weight:600;font-size:26px;letter-spacing:.6px;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+.fact span{font-size:13px;color:var(--muted);line-height:1.35}
+
+/* ---------- liste de réalisations ---------- */
+.work{display:flex;flex-direction:column;gap:14px;padding-block:30px;border-top:1px solid var(--line)}
+.work:first-of-type{border-top:0}
+.work-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.tag{font-family:var(--font-display);font-weight:600;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 9px;white-space:nowrap}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}
+.shots figure{margin:0;min-width:0;display:flex;flex-direction:column;gap:6px}
+.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--navy-2);border:1px solid var(--line)}
+.shots figcaption{font-size:12.5px;color:var(--muted);line-height:1.35}
+.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px 28px}
+.beat{min-width:0;display:flex;flex-direction:column;gap:5px}
+.beat h4{margin:0;font-family:var(--font-display);font-weight:600;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted)}
+.beat p{font-size:15px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.specs li{
+  font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--body);
+  border:1px solid var(--line);padding:3px 9px;background:var(--surface);
+}
+.specs li b{color:var(--ink);font-weight:600}
+
+/* ---------- compétences ---------- */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:22px 30px}
+.skill{min-width:0;display:flex;flex-direction:column;gap:9px}
+.skill ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.skill li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14.5px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.skill li b{color:var(--ink);font-weight:600;flex:1 1 auto;min-width:0}
+.lvl{
+  font-family:var(--font-display);font-weight:600;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;
+  white-space:nowrap;padding:2px 8px;border:1px solid currentColor;
+}
+.lvl.a{color:var(--accent)}
+.lvl.b{color:var(--muted)}
+.note{font-size:14.5px;color:var(--muted);border-left:3px solid var(--accent);padding-left:14px}
+
+/* ---------- parcours ---------- */
+.tl{display:flex;flex-direction:column;gap:0}
+.tl-item{display:grid;grid-template-columns:118px 1fr;gap:4px 20px;padding-block:18px;border-top:1px solid var(--line)}
+.tl-item:first-child{border-top:0}
+.tl-when{font-family:var(--font-display);font-weight:600;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);font-variant-numeric:tabular-nums}
+.tl-body{min-width:0;display:flex;flex-direction:column;gap:5px}
+.tl-body b{color:var(--ink);font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:.6px}
+.tl-body span{font-size:13px;color:var(--muted)}
+@media (max-width:560px){ .tl-item{grid-template-columns:1fr} }
+
+/* ---------- contact ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.card{border:1px solid var(--line);background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.card span{font-family:var(--font-display);font-weight:600;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.card b{color:var(--ink);font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.card button{
+  align-self:flex-start;margin-top:4px;min-height:34px;cursor:pointer;
+  font:600 11.5px/1 var(--font-display);letter-spacing:1.6px;text-transform:uppercase;
+  background:none;color:var(--accent);border:1px solid var(--accent);padding:8px 11px;
+}
+.card button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+footer{border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{padding-block:20px;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand">
+      <b>Clément Plantier</b>
+      <span>BUT GMP · Conception, fabrication, contrôle</span>
+    </div>
+    <nav aria-label="Sections du portfolio">
+      <button type="button" data-go="accueil">Accueil</button>
+      <button type="button" data-go="realisations">Réalisations</button>
+      <button type="button" data-go="competences">Compétences</button>
+      <button type="button" data-go="parcours">Parcours</button>
+      <button type="button" data-go="contact">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ ACCUEIL ============ -->
+<section class="panel" id="p-accueil" style="padding-top:0">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Portfolio · IUT de Nîmes</p>
+      <h1>Concevoir,<br>fabriquer, contrôler</h1>
+      <p class="job">BUT Génie Mécanique et Productique — 3<sup>e</sup> année, parcours MPI</p>
+      <p>Je me destine au soudage. J'ai pratiqué l'électrode enrobée, le MAG et le TIG en TP à l'IUT, programmé un robot KUKA pour souder un châssis, rédigé le DMOS qui va avec, et passé une année en entreprise à construire la traçabilité et les procédures de contrôle d'un atelier d'usinage de précision. Ce site rassemble ces travaux : ce que j'ai fait, comment je m'y suis pris, et ce que j'en ai retenu.</p>
+      <p class="meta">Disponible en alternance à partir de septembre 2027 · Licence Pro MMS (certification IWT) · Nîmes, Valence, Lyon</p>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b>111 · 135 · 141</b><span>Procédés pratiqués en TP à l'IUT</span></div>
+    <div class="fact"><b>5</b><span>Méthodes de CND étudiées et pratiquées</span></div>
+    <div class="fact"><b>14 mois</b><span>En entreprise, stage puis alternance</span></div>
+    <div class="fact"><b>ISO 9001</b><span>Certification obtenue après mes actions</span></div>
+  </div>
+
+  <div class="wrap stack g24" style="padding-block:34px">
+    <h2>Ce que je cherche</h2>
+    <div class="read stack g12">
+      <p>Une alternance d'un an, à partir de septembre 2027, dans une entreprise qui soude et qui qualifie ses modes opératoires. Je veux être au poste, apprendre le métier par la pratique, et préparer en parallèle la certification IWT de la Licence Pro MMS.</p>
+      <p>Mon année en sous-traitance m'a montré ce que signifie travailler pour un donneur d'ordre du nucléaire ou de la défense : tout se documente, tout se trace, tout se contrôle. C'est le cadre dans lequel je veux continuer.</p>
+    </div>
+    <div class="note read">Les travaux présentés ici sont des projets d'étude et des missions de stage. Aucun document, plan ou donnée appartenant à une entreprise n'est reproduit sur ce site.</div>
+  </div>
+</section>
+
+<!-- ============ RÉALISATIONS ============ -->
+<section class="panel" id="p-realisations" hidden>
+  <div class="wrap stack g8">
+    <p class="eyebrow">Réalisations</p>
+    <h1 style="font-size:clamp(28px,5.4vw,42px)">Cinq travaux,<br>détaillés</h1>
+    <div class="rule"></div>
+    <p class="lede read" style="margin-top:6px">Pour chacun : ce que j'ai fait, comment, et ce que j'en ai appris. Les chiffres cités sont ceux de mes rapports.</p>
+  </div>
+
+  <div class="wrap" style="padding-top:26px">
+
+    <!-- 1 — châssis -->
+    <article class="work">
+      <div class="work-head">
+        <span class="tag">Soudage robotisé</span>
+        <h3>Châssis mécano-soudé pour voiture radiocommandée</h3>
+      </div>
+      <p class="lede read">Industrialiser un châssis monobloc en acier S235 de 2 mm pour remplacer un ensemble aluminium et ABS, de la tôle brute au cordon soudé.</p>
+      <div class="shots">
+        <figure><img src="img/robot-1.jpg" alt="Torche du robot KUKA en position au-dessus du châssis bridé sur la table de soudage"><figcaption>Torche MAG en approche sur la jonction châssis / demi-arceau.</figcaption></figure>
+        <figure><img src="img/robot-2.jpg" alt="Vue d'ensemble du montage bridé sur la table modulaire, presses à vis et équerres en place"><figcaption>Montage complet : presses à vis, équerres de bridage, entretoises imprimées.</figcaption></figure>
+        <figure><img src="img/robot-3.jpg" alt="Châssis plié et pointé posé sur la table perforée, torche de soudage à droite"><figcaption>Châssis après pliage et pointage, demi-arceaux insérés dans leurs rainures.</figcaption></figure>
+      </div>
+      <div class="beats">
+        <div class="beat">
+          <h4>Ce que j'ai fait</h4>
+          <p>La gamme complète : paramètres de découpe plasma, fiches de pliage, conception de l'outillage de maintien, et le DMOS de l'opération de soudage robotisé. J'ai travaillé à quatre, sur la partie outillage et soudage.</p>
+        </div>
+        <div class="beat">
+          <h4>Comment</h4>
+          <p>Mise en position sur table modulaire Siegmund : appui plan surélevé par douilles d'espacement pour isoler thermiquement la pièce de la masse de la table, butées universelles en référence longitudinale, arceaux positionnés par tenon-mortaise dans les rainures découpées au laser. Le bridage a été déporté vers l'extérieur pour dégager totalement l'accès de la torche aux cordons d'angle.</p>
+        </div>
+        <div class="beat">
+          <h4>Ce que j'en ai appris</h4>
+          <p>Sur de la tôle de 2 mm, l'outillage compte autant que les paramètres d'arc. Le MAG fait retirer et gondoler la tôle fine : c'est le maintien qui décide de la géométrie finale, et il faut le penser avant de choisir les réglages. J'ai aussi compris pourquoi un DMOS fige l'énergie de soudage plutôt que les seuls réglages machine.</p>
+        </div>
+      </div>
+      <ul class="specs">
+        <li><b>Plasma</b> 45 A · 115 V · 5 000 mm/min</li>
+        <li><b>Pliage</b> Vé 16 mm · Ri 2,5 mm · 150° et 165°</li>
+        <li><b>Procédé</b> MAG 135, robot KUKA + Fronius CMT</li>
+        <li><b>Fil</b> SG2 Ø1,0 mm · <b>Gaz</b> ArCO₂ 82/18</li>
+        <li><b>Arc</b> 100 A · 18 V · 6 mm/s</li>
+        <li><b>Énergie</b> 240 J/mm</li>
+        <li><b>Contrôle</b> visuel EN ISO 17637</li>
+      </ul>
+    </article>
+
+    <!-- 2 — ascenseur PMR -->
+    <article class="work">
+      <div class="work-head">
+        <span class="tag">Conception · Normes</span>
+        <h3>Ascenseur de piscine pour personnes à mobilité réduite</h3>
+      </div>
+      <p class="lede read">Concevoir un lève-personne mécano-soudé permettant à un utilisateur en fauteuil d'entrer dans un bassin public seul et en sécurité.</p>
+      <div class="beats">
+        <div class="beat">
+          <h4>Ce que j'ai fait</h4>
+          <p>Le projet complet et seul : analyse fonctionnelle, étude des normes, quatre solutions de principe comparées, puis développement de la solution retenue jusqu'au dimensionnement des cordons de soudure.</p>
+        </div>
+        <div class="beat">
+          <h4>Comment</h4>
+          <p>Diagramme APTE puis pieuvre, dix fonctions contraintes caractérisées avec critères et flexibilité. J'ai retenu un parallélogramme déformable actionné par vérin, parce que la structure reste rigide et que le siège ne balance pas au-dessus de l'eau. Puis placement géométrique des quatre articulations par construction graphique à l'échelle 1/10, étude statique sous SolidWorks, dimensionnement du bras, de la bielle, des chapes et des soudures.</p>
+        </div>
+        <div class="beat">
+          <h4>Ce que j'en ai appris</h4>
+          <p>La norme n'arrive pas à la fin pour valider : elle oriente la conception dès le départ. L'interdiction des espaces de coincement sur un parallélogramme, l'absence d'arête vive, l'inox 316L imposé par l'atmosphère chlorée et les clapets parachutes sur le circuit hydraulique ont tous découlé des textes, pas de mes choix. C'est aussi le projet qui m'a le plus tenu à cœur : j'ai conçu cette machine en pensant à des personnes que je connais, pour qui l'accès à un bassin change vraiment quelque chose.</p>
+        </div>
+      </div>
+      <ul class="specs">
+        <li><b>Charge</b> 250 kg · coefficient 1,5</li>
+        <li><b>Course</b> assise à 700 mm sous le sol</li>
+        <li><b>NF EN 13451-1</b> équipements de piscine</li>
+        <li><b>Directive Machine</b> 2006/42/CE</li>
+        <li><b>EN ISO 4413</b> transmissions hydrauliques</li>
+        <li><b>Accélération</b> ≤ 0,5 m/s²</li>
+      </ul>
+    </article>
+
+    <!-- 3 — stage -->
+    <article class="work">
+      <div class="work-head">
+        <span class="tag">Entreprise · Qualité</span>
+        <h3>Accompagnement d'un atelier vers la certification ISO 9001</h3>
+      </div>
+      <p class="lede read">Dix semaines de stage puis une année d'alternance en sous-traitance d'usinage de précision, sur la métrologie, la traçabilité matière et l'organisation de l'atelier.</p>
+      <div class="shots">
+        <figure><img src="img/romeca-tracabilite.jpg" alt="Rack de stockage de barres métalliques avec étiquettes de référence collées sur chaque extrémité"><figcaption>Stock matière après reprise : une référence par barre, lisible depuis l'allée.</figcaption></figure>
+        <figure><img src="img/romeca-etalons.jpg" alt="Coffret bois contenant des tampons et bagues étalons lisses et filetés"><figcaption>Tampons et bagues étalons recensés, contrôlés puis étiquetés.</figcaption></figure>
+        <figure><img src="img/romeca-metrologie.jpg" alt="Comparateur sur colonne et alésomètre posés sur un marbre de contrôle"><figcaption>Poste de contrôle : comparateur sur colonne et alésomètre.</figcaption></figure>
+        <figure><img src="img/romeca-5s.jpg" alt="Zone d'atelier rangée avec bacs de rangement à vue et poste de travail dégagé"><figcaption>Zone d'assemblage après la démarche 5S.</figcaption></figure>
+      </div>
+      <div class="beats">
+        <div class="beat">
+          <h4>Ce que j'ai fait</h4>
+          <p>Trois chantiers : recenser, contrôler et étalonner l'ensemble des moyens de mesure ; reprendre entièrement la traçabilité de la matière première ; lancer une démarche 5S et un management visuel. La certification a été obtenue à l'issue de la démarche.</p>
+        </div>
+        <div class="beat">
+          <h4>Comment</h4>
+          <p>Pour la métrologie, j'ai créé une identité par appareil dans l'ERP, puis je suis allé lire les normes d'étalonnage pour connaître l'écart maximal toléré selon le type d'appareil et sa capacité, avant de rédiger un rapport de contrôle par instrument. Pour la matière, un inventaire complet, un fichier de suivi reliant chaque barre à son certificat, puis un repère visuel simple — gommette rouge — pour isoler les bruts sans certificat et éviter les erreurs au débit.</p>
+        </div>
+        <div class="beat">
+          <h4>Ce que j'en ai appris</h4>
+          <p>Une procédure ne tient que si les opérateurs l'acceptent : pour le 5S, j'ai construit le rangement avec eux, à leur poste, plutôt que de l'imposer. J'ai aussi appris à lire une norme pour en extraire un seuil chiffré applicable, et découvert au passage qu'un appareil de mesure peut être faux sans que personne s'en aperçoive — j'en ai identifié cinq hors service.</p>
+        </div>
+      </div>
+      <ul class="specs">
+        <li><b>Appareils</b> ~30 pieds à coulisse, ~30 micromètres, alésomètres, jauges</li>
+        <li><b>5 instruments</b> déclarés hors service</li>
+        <li><b>5S</b> déployé sur l'ensemble des postes</li>
+        <li><b>Secteurs clients</b> nucléaire, défense, aéronautique, médical</li>
+      </ul>
+    </article>
+
+    <!-- 4 — lève-moto -->
+    <article class="work">
+      <div class="work-head">
+        <span class="tag">Cinématique · Matériaux</span>
+        <h3>Étude d'un lève-moto mécano-soudé</h3>
+      </div>
+      <p class="lede read">Comprendre les choix du constructeur sur un lève-moto existant, modéliser sa cinématique, puis confronter le modèle théorique à des mesures sur la machine réelle.</p>
+      <div class="shots">
+        <figure><img src="img/plateau-1.jpg" alt="Lève-moto rouge vu de côté, montant tubulaire soudé sur la semelle"><figcaption>Jonction montant / semelle : la mécano-soudure se lit encore sous la peinture.</figcaption></figure>
+        <figure><img src="img/plateau-2.jpg" alt="Lève-moto vu de face, deux montants tubulaires reliés par une traverse"><figcaption>Vue de face : deux montants et leur traverse.</figcaption></figure>
+        <figure><img src="img/plateau-3.jpg" alt="Dessous du plateau montrant les tubes d'articulation et les renforts soudés"><figcaption>Dessous du plateau : tubes d'articulation et renforts soudés.</figcaption></figure>
+        <figure><img src="img/plateau-4.jpg" alt="Essai en charge avec disques de fonte et dynamomètre accroché au bras"><figcaption>Relevé sur le système réel, sous charge, au dynamomètre.</figcaption></figure>
+      </div>
+      <div class="beats">
+        <div class="beat">
+          <h4>Ce que j'ai fait</h4>
+          <p>Trois volets en binôme : l'analyse fonctionnelle du produit, l'étude cinématique avec sa validation expérimentale, puis l'analyse des matériaux et des procédés retenus par le constructeur.</p>
+        </div>
+        <div class="beat">
+          <h4>Comment</h4>
+          <p>Bête à cornes et pieuvre pour cadrer le besoin, puis diagramme FAST pour descendre jusqu'aux solutions techniques. Ensuite le schéma cinématique 2D et le graphe des liaisons, pour identifier les mouvements entre le levier, la bielle et le plateau, et établir la relation mathématique liant l'angle du levier à la hauteur du plateau. Esquisse paramétrée sous SolidWorks pour simuler le mouvement, puis relevé sur la machine réelle dans dix positions différentes afin de tracer la courbe théorie contre réalité. Pour finir, l'étude du levier de manœuvre en acier S235 : obtention du brut, gamme de fabrication par pliage et soudage des assemblages permanents, et justification du choix par le rapport Re/Rm et par le coût.</p>
+        </div>
+        <div class="beat">
+          <h4>Ce que j'en ai appris</h4>
+          <p>Un modèle juste n'est pas un modèle exact : c'est l'écart entre ma courbe théorique et les dix points mesurés qui m'a appris à critiquer mon propre calcul plutôt qu'à l'accepter. J'ai aussi appris à lire un produit fini à l'envers, en reconnaissant ses procédés : voir où le constructeur a plié plutôt que soudé, et comprendre que ce choix tient autant au prix qu'à la tenue mécanique.</p>
+        </div>
+      </div>
+      <ul class="specs">
+        <li><b>Levier</b> acier S235</li>
+        <li><b>Modèle</b> relation angle levier → hauteur plateau</li>
+        <li><b>Validation</b> 10 positions mesurées</li>
+        <li><b>Procédés analysés</b> pliage, soudage, assemblages permanents</li>
+      </ul>
+    </article>
+
+    <!-- 5 — robot -->
+    <article class="work">
+      <div class="work-head">
+        <span class="tag">Projet pluridisciplinaire</span>
+        <h3>Robot suiveur de ligne transporteur de palette</h3>
+      </div>
+      <p class="lede read">Concevoir, fabriquer et programmer un robot autonome capable de suivre une ligne au sol, saisir une palette et la déposer.</p>
+      <div class="beats">
+        <div class="beat">
+          <h4>Ce que j'ai fait</h4>
+          <p>À trois, sur cinq mois : analyse fonctionnelle, conception de la fourche et du châssis, fabrication, puis programmation Arduino. J'ai travaillé sur la fourche, le dimensionnement et le code.</p>
+        </div>
+        <div class="beat">
+          <h4>Comment</h4>
+          <p>La fourche monte par parallélogramme déformable, pour que les pales restent horizontales pendant la levée. Trois versions successives ont été nécessaires avant d'obtenir une pièce imprimable proprement, assez rigide et capable de recevoir le capteur infrarouge. Côté commande, une machine à états à six phases plutôt qu'une suite de conditions : le robot compte les doubles lignes au sol et chacune déclenche une transition.</p>
+        </div>
+        <div class="beat">
+          <h4>Ce que j'en ai appris</h4>
+          <p>Structurer avant de coder évite de bricoler ensuite. Et côté conception, j'ai appris à accepter d'itérer : la version 1 de la fourche était inimprimable, la version 2 trop fragile, et c'est seulement en listant précisément ce qui n'allait pas à chaque fois qu'on a convergé.</p>
+        </div>
+      </div>
+      <ul class="specs">
+        <li><b>Châssis</b> PMMA 3 mm découpé laser + pièces imprimées</li>
+        <li><b>Bielle</b> σ = 0,44 MPa pour 3,25 MPa admissible</li>
+        <li><b>Commande</b> machine à états, 6 phases, Arduino I²C</li>
+        <li><b>Planning</b> Gantt sur 5 mois</li>
+      </ul>
+    </article>
+
+    <!-- autres -->
+    <article class="work">
+      <div class="work-head">
+        <span class="tag">Également</span>
+        <h3>Autres travaux</h3>
+      </div>
+      <div class="beats">
+        <div class="beat">
+          <h4>Corrélation d'images numériques</h4>
+          <p>Mise en œuvre d'une mesure de déformations sans contact : préparation des éprouvettes, essai de traction instrumenté, puis dépouillement des champs pour identifier les constantes élastiques du matériau et observer la concentration de contraintes au bord d'un trou. Le premier résultat était physiquement impossible, ce qui nous a conduits à reprendre le dépouillement à la source plutôt qu'à l'accepter, et à revoir le montage de charge qui fléchissait en cours d'essai.</p>
+        </div>
+        <div class="beat">
+          <h4>Suspension de moto</h4>
+          <p>Modélisation puis simulation statique et dynamique d'une suspension arrière sous SolidWorks Motion : mise en place des liaisons, du ressort-amortisseur et des efforts, étude du comportement en charge puis de la réponse en oscillation libre. L'étude montre que la rigidité ressentie à la roue n'est pas constante, alors que celle du ressort l'est, à cause de la géométrie de la triangulation. La fréquence propre relevée en simulation a ensuite été confrontée au calcul analytique masse-ressort, qui la confirme.</p>
+        </div>
+        <div class="beat">
+          <h4>Métaux, ressources et criticité</h4>
+          <p>Travail sur l'élaboration des métaux, les méthodes de caractérisation et leurs normes, les filières de recyclage et la criticité des approvisionnements. Il m'a donné le vocabulaire des essais mécaniques normalisés : traction, dureté, fatigue, résilience, fluage.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ COMPÉTENCES ============ -->
+<section class="panel" id="p-competences" hidden>
+  <div class="wrap stack g8">
+    <p class="eyebrow">Compétences</p>
+    <h1 style="font-size:clamp(28px,5.4vw,42px)">Ce que je sais faire,<br>et à quel niveau</h1>
+    <div class="rule"></div>
+    <p class="lede read" style="margin-top:6px">Les niveaux sont indiqués honnêtement. <b style="color:var(--accent)">Pratiqué</b> veut dire que je l'ai fait de mes mains plusieurs fois ; <span style="color:var(--muted)">notions</span> veut dire que je l'ai vu en cours ou essayé une fois.</p>
+  </div>
+
+  <div class="wrap" style="padding-block:28px">
+    <div class="skills">
+
+      <div class="skill">
+        <h2>Soudage</h2>
+        <ul>
+          <li><b>MAG — 135</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>TIG — 141</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Électrode enrobée — 111</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>MIG — 131</b><span class="lvl b">Initiation</span></li>
+          <li><b>Arc submergé — 121</b><span class="lvl b">Initiation</span></li>
+          <li><b>Chalumeau oxyacétylénique</b><span class="lvl b">Initiation</span></li>
+          <li><b>Soudage robotisé hors ligne</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Rédaction de DMOS</b><span class="lvl a">Pratiqué</span></li>
+        </ul>
+        <p class="note">Aciers non alliés de 2 à 8 mm. Bout à bout et d'angle, à plat, en corniche, en montant. Je n'ai pas encore de qualification de soudeur EN ISO 9606 : c'est précisément ce que je viens chercher en alternance.</p>
+      </div>
+
+      <div class="skill">
+        <h2>Contrôle non destructif</h2>
+        <ul>
+          <li><b>Ressuage</b><span class="lvl a">Cours + TP</span></li>
+          <li><b>Magnétoscopie</b><span class="lvl a">Cours + TP</span></li>
+          <li><b>Ultrasons</b><span class="lvl a">Cours + TP</span></li>
+          <li><b>Courants de Foucault</b><span class="lvl a">Cours + TP</span></li>
+          <li><b>Radiographie</b><span class="lvl a">Cours + TP</span></li>
+          <li><b>Contrôle visuel de soudure</b><span class="lvl b">Notions</span></li>
+        </ul>
+        <p class="note">Chaque méthode a fait l'objet d'au moins une séance de quatre heures à l'IUT. Je n'ai pas de certification COFREND.</p>
+      </div>
+
+      <div class="skill">
+        <h2>Métrologie et qualité</h2>
+        <ul>
+          <li><b>MMT à commande numérique</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>MMT manuelle, projecteur</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Étalonnage NF E 11</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Tolérancement GPS</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Procédures de contrôle</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>ISO 9001, audits de poste</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>5S, traçabilité matière</b><span class="lvl a">Pratiqué</span></li>
+        </ul>
+      </div>
+
+      <div class="skill">
+        <h2>Fabrication</h2>
+        <ul>
+          <li><b>Découpe plasma et laser</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Pliage sur presse plieuse</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Roulage</b><span class="lvl b">Initiation</span></li>
+          <li><b>Usinage CN 3 axes</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Tournage, fraisage manuels</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Impression 3D, fonderie</b><span class="lvl b">Notions</span></li>
+        </ul>
+      </div>
+
+      <div class="skill">
+        <h2>Conception et calcul</h2>
+        <ul>
+          <li><b>SolidWorks et Motion</b><span class="lvl a">Maîtrisé</span></li>
+          <li><b>TopSolid 7</b><span class="lvl a">Maîtrisé</span></li>
+          <li><b>RoboDK</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Dessin technique à la main</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Analyse fonctionnelle APTE</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>RDM, calcul statique</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>CATIA, Sinutrain</b><span class="lvl b">Notions</span></li>
+        </ul>
+      </div>
+
+      <div class="skill">
+        <h2>Transverses</h2>
+        <ul>
+          <li><b>Application de normes</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Excel, tableaux de bord</b><span class="lvl a">Maîtrisé</span></li>
+          <li><b>Arduino, machine à états</b><span class="lvl a">Pratiqué</span></li>
+          <li><b>Anglais</b><span class="lvl a">B2</span></li>
+          <li><b>Italien</b><span class="lvl b">Notions</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="stack g16" style="margin-top:34px;padding-top:30px;border-top:1px solid var(--line)">
+      <h2>Savoir-être</h2>
+      <div class="beats">
+        <div class="beat">
+          <h4>Sang-froid</h4>
+          <p>Sapeur-pompier volontaire depuis 2023 : travail en binôme sous contrainte, respect strict des consignes de sécurité, gestion du stress en intervention.</p>
+        </div>
+        <div class="beat">
+          <h4>Travail avec les opérateurs</h4>
+          <p>En atelier, j'ai construit le 5S avec les personnes au poste plutôt que de l'imposer. Une procédure ne tient que si celui qui l'applique y trouve son compte.</p>
+        </div>
+        <div class="beat">
+          <h4>Équipe projet</h4>
+          <p>Projets menés à trois ou quatre sur plusieurs mois, avec répartition des tâches et planning tenu. J'accepte d'itérer : lister précisément ce qui ne va pas plutôt que défendre ma première version.</p>
+        </div>
+        <div class="beat">
+          <h4>Contact et responsabilité</h4>
+          <p>Trois saisons en parc acrobatique, 100 à 400 visiteurs par jour à accueillir, équiper et surveiller, en français et en anglais. Deux ans au bureau des étudiants, dont l'organisation d'un gala de 300 personnes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARCOURS ============ -->
+<section class="panel" id="p-parcours" hidden>
+  <div class="wrap stack g8">
+    <p class="eyebrow">Parcours</p>
+    <h1 style="font-size:clamp(28px,5.4vw,42px)">D'où je viens,<br>où je vais</h1>
+    <div class="rule"></div>
+  </div>
+
+  <div class="wrap" style="padding-block:28px">
+    <div class="stack g48">
+
+      <div class="stack g16">
+        <h2>Formation</h2>
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-when">2027 →</div>
+            <div class="tl-body">
+              <b>Licence Pro MMS — visée</b>
+              <span>IUT de Nîmes · Matériaux, Mise en forme et Soudage · Certification IWT, coordinateur en soudage · En alternance</span>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-when">2024 – 2027</div>
+            <div class="tl-body">
+              <b>BUT Génie Mécanique et Productique</b>
+              <span>IUT de Nîmes · Parcours Management des Process Industriels · Procédés d'assemblage, CND, métrologie, conception, organisation industrielle</span>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-when">2024</div>
+            <div class="tl-body">
+              <b>Baccalauréat STI2D, mention Bien</b>
+              <span>Lycée polyvalent du Cheylard · Spécialité Énergie et Environnement</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack g16">
+        <h2>Expérience</h2>
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-when">2026 – 2027</div>
+            <div class="tl-body">
+              <b>Alternant qualité et métrologie</b>
+              <span>Sous-traitance en usinage de précision, Drôme · Précédé d'un stage de 10 semaines dans la même entreprise</span>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-when">2024 – 2026</div>
+            <div class="tl-body">
+              <b>Opérateur de parc acrobatique en hauteur</b>
+              <span>Trois saisons · Accueil, briefing, équipement et surveillance de 100 à 400 visiteurs par jour, en français et en anglais</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack g16">
+        <h2>Engagements</h2>
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-when">2023 →</div>
+            <div class="tl-body">
+              <b>Sapeur-pompier volontaire</b>
+              <span>Sapeur de 1<sup>re</sup> classe · Formations secourisme, incendie et feux de forêt · Astreintes de nuit et de week-end, manœuvres mensuelles</span>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-when">2025 – 2026</div>
+            <div class="tl-body">
+              <b>Bureau des étudiants de l'IUT de Nîmes</b>
+              <span>Pôle présidence · Week-end d'intégration, deux manades, week-end ski, gala de 300 personnes, soirées hebdomadaires</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack g16">
+        <h2>En dehors</h2>
+        <p class="read">Escalade de bloc et course à pied. Quelques trails à mon actif, un semi-marathon en objectif pour 2027. Ce sont des sports où l'on progresse par répétition et par lecture du terrain, ce qui me va bien.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="panel" id="p-contact" hidden>
+  <div class="wrap stack g8">
+    <p class="eyebrow">Contact</p>
+    <h1 style="font-size:clamp(28px,5.4vw,42px)">Parlons-en</h1>
+    <div class="rule"></div>
+    <p class="lede read" style="margin-top:6px">Je cherche une alternance en soudage pour septembre 2027, dans un rayon de 40 minutes autour de Nîmes, Valence ou Lyon. Je réponds à tous les messages.</p>
+  </div>
+
+  <div class="wrap" style="padding-block:28px">
+    <div class="stack g32">
+      <div class="cards">
+        <div class="card">
+          <span>Téléphone</span>
+          <b id="v-tel">06 59 72 87 90</b>
+          <button type="button" data-copy="v-tel">Copier</button>
+        </div>
+        <div class="card">
+          <span>E-mail</span>
+          <b id="v-mail">plantierclement1@gmail.com</b>
+          <button type="button" data-copy="v-mail">Copier</button>
+        </div>
+        <div class="card">
+          <span>LinkedIn</span>
+          <b id="v-in">linkedin.com/in/clement-plantier</b>
+          <button type="button" data-copy="v-in">Copier</button>
+        </div>
+        <div class="card">
+          <span>Secteur</span>
+          <b>Nîmes (30) · Chalencon (07)</b>
+          <span style="font-family:var(--font-body);font-size:13.5px;letter-spacing:0;text-transform:none;color:var(--muted)">Permis B, véhiculé</span>
+        </div>
+      </div>
+
+      <div class="stack g12 read">
+        <h2>Disponibilité</h2>
+        <p>Contrat d'alternance d'un an à partir de septembre 2027, sur un rythme de trois semaines en entreprise pour une semaine à l'IUT.</p>
+      </div>
+
+      <div class="stack g12 read">
+        <h2>Références</h2>
+        <p>Mon tuteur d'alternance peut être contacté. Je transmets ses coordonnées sur demande, ainsi que mon CV détaillé et mes rapports de projet complets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Clément Plantier · ePortfolio BUT GMP, IUT de Nîmes · Dernière mise à jour décembre 2026</div>
+</footer>
+
+<script>
+(function(){
+  var VUES = ['accueil','realisations','competences','parcours','contact'];
+  var btns = Array.prototype.slice.call(document.querySelectorAll('nav button[data-go]'));
+
+  function afficher(nom){
+    if (VUES.indexOf(nom) === -1) nom = 'accueil';
+    VUES.forEach(function(v){
+      var sec = document.getElementById('p-' + v);
+      if (sec) sec.hidden = (v !== nom);
+    });
+    btns.forEach(function(b){
+      if (b.dataset.go === nom) b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
+    });
+  }
+
+  function depuisHash(){
+    afficher((location.hash || '').replace(/^#/, ''));
+  }
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var nom = b.dataset.go;
+      if (location.hash.replace(/^#/, '') === nom) { afficher(nom); }
+      else { location.hash = nom; }
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+
+  window.addEventListener('hashchange', depuisHash);
+  depuisHash();
+
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-copy]'), function(b){
+    b.addEventListener('click', function(){
+      var cible = document.getElementById(b.dataset.copy);
+      if (!cible) return;
+      var texte = cible.textContent.trim();
+      var fini = function(ok){
+        var avant = b.textContent;
+        b.textContent = ok ? 'Copié' : 'Sélectionné';
+        setTimeout(function(){ b.textContent = avant; }, 1600);
+      };
+      var selectionner = function(){
+        try {
+          var r = document.createRange(); r.selectNodeContents(cible);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        } catch (e) {}
+        fini(false);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texte).then(function(){ fini(true); }, selectionner);
+      } else {
+        selectionner();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
